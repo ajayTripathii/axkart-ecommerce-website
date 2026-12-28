@@ -24,6 +24,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { useAuth } from "../auth.jsx";
+import { apiFetch } from "../api.js";
 
 const FAQS = [
   [
@@ -59,6 +60,10 @@ export default function Login() {
   const [otpEmail, setOtpEmail] = useState("");
   const [otpCode, setOtpCode] = useState("");
   const [otpSent, setOtpSent] = useState(false);
+  const [resetSent, setResetSent] = useState(false);
+  const [resetTarget, setResetTarget] = useState("");
+  const [resetOtp, setResetOtp] = useState("");
+  const [resetPass, setResetPass] = useState("");
   const [loading, setLoading] = useState(false);
   const [openFaq, setOpenFaq] = useState(-1);
   const navigate = useNavigate();
@@ -102,7 +107,7 @@ export default function Login() {
     }
     setLoading(true);
     setError("");
-    const res = await (await import("../api.js")).apiFetch("/api/otp/email/send", {
+    const res = await apiFetch("/api/otp/email/send", {
       method: "POST",
       body: JSON.stringify({ email }),
     });
@@ -111,6 +116,50 @@ export default function Login() {
     setOtpEmail(email);
     setOtpSent(true);
     setInfo(res.data.testOtp ? `Development test OTP: ${res.data.testOtp}` : "OTP sent. Please check your inbox.");
+  }
+
+  async function handleSendResetOtp(e) {
+    e.preventDefault();
+    if (loading) return;
+    const email = resetTarget.trim().toLowerCase();
+    if (!/^\S+@\S+\.\S+$/.test(email)) {
+      setError("Enter your registered email address to reset your password.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    setInfo("");
+    const res = await apiFetch("/api/otp/email/send", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    });
+    setLoading(false);
+    if (!res.ok) return setError(res.error);
+    setResetSent(true);
+    setInfo(res.data.testOtp ? `Development test OTP: ${res.data.testOtp}` : "Reset OTP sent to your email.");
+  }
+
+  async function handleResetPassword(e) {
+    e.preventDefault();
+    if (loading) return;
+    setLoading(true);
+    setError("");
+    const res = await apiFetch("/api/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({
+        channel: "email",
+        email: resetTarget.trim().toLowerCase(),
+        otp: resetOtp,
+        newPassword: resetPass,
+      }),
+    });
+    setLoading(false);
+    if (!res.ok) return setError(res.error);
+    setInfo(res.data?.message || "Password reset successful. Please login.");
+    setMode("login");
+    setResetSent(false);
+    setResetOtp("");
+    setResetPass("");
   }
 
   async function verifyEmailOtp(e) {
@@ -234,8 +283,24 @@ export default function Login() {
                     <AlertTriangle size={14} /> {error}
                   </p>
                 )}
-                <button type="submit" className="btn-blue block lg">
-                  Login →
+                <div className="auth-forgot-row">
+                  <button
+                    type="button"
+                    className="auth-forgot-link"
+                    onClick={() => {
+                      setMode("forgot");
+                      setError("");
+                      setInfo("");
+                      if (/\S+@\S+\.\S+/.test(form.identifier)) {
+                        setResetTarget(form.identifier.trim().toLowerCase());
+                      }
+                    }}
+                  >
+                    Forgot password?
+                  </button>
+                </div>
+                <button type="submit" className="btn-blue block lg" disabled={loading}>
+                  {loading ? "Signing in..." : "Login →"}
                 </button>
               </form>
               <div className="auth-demo-hint">
@@ -254,6 +319,106 @@ export default function Login() {
                   Fill demo
                 </button>
               </div>
+            </>
+          ) : mode === "forgot" ? (
+            <>
+              <h2>Reset Your Password</h2>
+              <p className="muted-p">
+                Verify your email with a 6-digit OTP to set a new password.
+              </p>
+              {!resetSent ? (
+                <form onSubmit={handleSendResetOtp} className="auth-form">
+                  <div className="field-row">
+                    <Mail size={15} className="field-ico" />
+                    <input
+                      type="email"
+                      required
+                      placeholder="Registered Email Address"
+                      value={resetTarget}
+                      onChange={(e) => {
+                        setResetTarget(e.target.value);
+                        setError("");
+                      }}
+                    />
+                  </div>
+                  {error && (
+                    <p className="auth-error fk-inline-ico" role="alert">
+                      <AlertTriangle size={14} /> {error}
+                    </p>
+                  )}
+                  <button type="submit" className="btn-blue block lg" disabled={loading}>
+                    {loading ? "Sending OTP..." : "Send Reset OTP →"}
+                  </button>
+                  <button
+                    type="button"
+                    className="auth-forgot-link"
+                    onClick={() => {
+                      setMode("login");
+                      setError("");
+                    }}
+                  >
+                    ← Back to Login
+                  </button>
+                </form>
+              ) : (
+                <form onSubmit={handleResetPassword} className="auth-form">
+                  <div className="field-row">
+                    <ShieldCheck size={15} className="field-ico" />
+                    <input
+                      inputMode="numeric"
+                      maxLength={6}
+                      required
+                      placeholder="Enter 6-digit OTP"
+                      value={resetOtp}
+                      onChange={(e) => {
+                        setResetOtp(e.target.value.replace(/\D/g, "").slice(0, 6));
+                        setError("");
+                      }}
+                    />
+                  </div>
+                  <div className="field-row">
+                    <Lock size={15} className="field-ico" />
+                    <input
+                      type={showPass ? "text" : "password"}
+                      required
+                      minLength={6}
+                      placeholder="New Password (min 6 characters)"
+                      value={resetPass}
+                      onChange={(e) => {
+                        setResetPass(e.target.value);
+                        setError("");
+                      }}
+                    />
+                    <button
+                      type="button"
+                      className="field-eye"
+                      onClick={() => setShowPass((v) => !v)}
+                      aria-label="Toggle password visibility"
+                    >
+                      {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
+                    </button>
+                  </div>
+                  {error && (
+                    <p className="auth-error fk-inline-ico" role="alert">
+                      <AlertTriangle size={14} /> {error}
+                    </p>
+                  )}
+                  <button type="submit" className="btn-orange block lg" disabled={loading}>
+                    {loading ? "Resetting..." : "Update Password →"}
+                  </button>
+                  <button
+                    type="button"
+                    className="auth-forgot-link"
+                    onClick={() => {
+                      setResetSent(false);
+                      setMode("login");
+                      setError("");
+                    }}
+                  >
+                    ← Back to Login
+                  </button>
+                </form>
+              )}
             </>
           ) : (
             <>

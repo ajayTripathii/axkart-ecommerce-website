@@ -123,6 +123,17 @@ export async function apiFetch(path, options = {}, _retried = false) {
       }
     }
 
+    const contentType = res.headers.get("content-type") || "";
+    if (res.ok && contentType && !contentType.includes("application/json")) {
+      return {
+        ok: false,
+        status: res.status,
+        error:
+          "API configuration error: server returned non-JSON response. Please check VITE_API_URL.",
+        data: null,
+      };
+    }
+
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
       return {

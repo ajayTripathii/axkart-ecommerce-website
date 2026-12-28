@@ -42,14 +42,27 @@ export const formatDate = (value) => {
 
 export async function request(path, options = {}) {
   const token = localStorage.getItem(tokenKey);
-  const response = await fetch(`${API}${path}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...(options.headers || {}),
-    },
-  });
+  let response;
+  try {
+    response = await fetch(`${API}${path}`, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(options.headers || {}),
+      },
+    });
+  } catch {
+    throw new Error(
+      "Unable to reach the server. Please check your internet connection and API configuration.",
+    );
+  }
+  const contentType = response.headers.get("content-type") || "";
+  if (response.ok && contentType && !contentType.includes("application/json")) {
+    throw new Error(
+      "API configuration error: server returned non-JSON response. Please check VITE_API_URL.",
+    );
+  }
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     throw new Error(data.error || `Request failed (${response.status})`);
