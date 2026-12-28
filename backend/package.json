@@ -1,0 +1,30 @@
+{
+  "name": "axkart-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Node.js + Express + MongoDB backend for AXKART e-commerce",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "npm run test:smoke",
+    "test:contract": "node --test test/app.contract.test.js",
+    "seed": "node src/seed/runSeed.js",
+    "bootstrap-admin": "node src/seed/bootstrapAdmin.js",
+    "test:smoke": "node --test test/smoke.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "morgan": "^1.10.0",
+    "razorpay": "^2.9.9",
+    "socket.io": "^4.8.4"
+  }
+}
