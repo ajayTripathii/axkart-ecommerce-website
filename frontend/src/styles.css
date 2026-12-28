@@ -13092,3 +13092,217 @@ html { font-size: clamp(14px, 0.35vw + 13.2px, 16.5px); }
     opacity: 1 !important;
   }
 }
+
+/* ============ GLOBAL MULTI-DEVICE RESPONSIVE SYSTEM (Mobile, Tablet, Laptop, Desktop, Wide PC) ============ */
+#main,
+main,
+.container,
+.page-stack,
+.amz-cart-page,
+.amz-cart-grid,
+.amz-cart-main,
+.amz-cart-sidebar,
+.amz-cart-row,
+.amz-row-body,
+.amz-buy-box,
+.amz-pair-box,
+.amz-your-items-card,
+.amz-empty-cart-card,
+.checkout-card,
+.summary-card,
+.order-card,
+.section-card {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.amz-row-title,
+.amz-row-body,
+.amz-row-body p,
+.amz-row-body small,
+.amz-row-body span,
+.amz-pair-info,
+.amz-yi-title,
+.order-card,
+.checkout-card {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Laptop & Desktop (1025px – 1440px+) */
+@media (min-width: 1025px) {
+  .container {
+    width: min(1360px, calc(100% - 40px));
+  }
+  .amz-cart-grid {
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 22px;
+  }
+}
+
+/* Tablet & Small Laptop (≤ 1024px) */
+@media (max-width: 1024px) {
+  .container {
+    width: min(100% - 28px, 980px);
+  }
+  .amz-cart-grid,
+  .cart-layout,
+  .checkout-layout,
+  .account-layout,
+  .plp-layout,
+  .auth-split,
+  .profile-split {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .amz-cart-sidebar,
+  .cart-right {
+    position: static;
+  }
+  .ax-footer-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .ax-footer-cols {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Mobile & Phablet (≤ 768px) */
+@media (max-width: 768px) {
+  .container {
+    width: calc(100% - 20px);
+  }
+  .amz-cart-page {
+    padding-top: 12px;
+  }
+  .amz-cart-main {
+    padding: 14px 12px 18px !important;
+  }
+  .amz-cart-header h1 {
+    font-size: 22px;
+  }
+  .amz-cart-row {
+    grid-template-columns: 20px 84px minmax(0, 1fr) !important;
+    gap: 10px 12px !important;
+    padding: 14px 0 !important;
+  }
+  .amz-row-check {
+    padding-top: 32px !important;
+  }
+  .amz-row-img {
+    width: 84px !important;
+    height: 84px !important;
+    padding: 4px !important;
+  }
+  .amz-row-title {
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+  }
+  .amz-row-price {
+    grid-column: 2 / -1;
+    justify-content: flex-start;
+    text-align: left;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .amz-row-actions {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+  }
+  .amz-act-sep {
+    display: none;
+  }
+  .amz-buy-box,
+  .amz-pair-box,
+  .amz-your-items-card,
+  .amz-empty-cart-card {
+    padding: 14px 12px !important;
+  }
+  .amz-empty-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .amz-pair-row {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .amz-yi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px;
+  }
+  .ax-footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .ax-footer-mid-inner,
+  .ax-footer-bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .pay-methods,
+  .upi-apps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-grid-two,
+  .deliv-opt-grid,
+  .wallet-checks,
+  .split-two,
+  .split-two-wide,
+  .promo-trio {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Compact Mobile Phones (≤ 480px) */
+@media (max-width: 480px) {
+  .container {
+    width: calc(100% - 16px);
+  }
+  .amz-cart-row {
+    grid-template-columns: 18px 72px minmax(0, 1fr) !important;
+    gap: 8px 10px !important;
+  }
+  .amz-row-check {
+    padding-top: 26px !important;
+  }
+  .amz-row-img {
+    width: 72px !important;
+    height: 72px !important;
+  }
+  .amz-row-title {
+    font-size: 14px !important;
+  }
+  .amz-qty-pill {
+    height: 28px;
+  }
+  .amz-qty-pill button {
+    width: 26px;
+  }
+  .amz-qty-num {
+    min-width: 24px;
+    font-size: 12.5px;
+  }
+  .prod-grid.six,
+  .prod-grid.five,
+  .prod-grid.four,
+  .flash-right {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .ax-footer-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Ultra-Small Phones (≤ 360px) */
+@media (max-width: 360px) {
+  .container {
+    width: calc(100% - 12px);
+  }
+  .amz-yi-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
