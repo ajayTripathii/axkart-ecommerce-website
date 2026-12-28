@@ -1615,13 +1615,17 @@ svg {
   font-weight: 600;
 }
 .ai-finder-form {
-  flex: 1;
+  flex: 1 1 240px;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  min-width: 260px;
+  min-width: 0;
+  width: 100%;
 }
 .ai-finder-form input {
-  flex: 1;
+  flex: 1 1 180px;
+  min-width: 0;
+  width: 100%;
   padding: 10px 14px;
   border-radius: 9px;
   border: 0;
@@ -1711,11 +1715,14 @@ svg {
 .news-form {
   display: flex;
   gap: 8px;
-  flex: 1;
+  flex: 1 1 280px;
   max-width: 440px;
+  min-width: 0;
 }
 .news-form input {
-  flex: 1;
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100%;
   padding: 10px 14px;
   border-radius: 9px;
   border: 1px solid var(--line);
@@ -7131,8 +7138,9 @@ svg {
   transform: scale(1.06);
 }
 .brand-svg {
-  max-width: 122px;
-  height: 38px;
+  width: 100%;
+  max-width: 112px;
+  height: 36px;
 }
 .brand-sub {
   font-size: 10.5px;
@@ -7140,6 +7148,10 @@ svg {
   color: #475569;
   background: #f1f5f9;
   padding: 2px 8px;
+  max-width: 100%;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
   border-radius: 999px;
   text-align: center;
   white-space: nowrap;
@@ -13425,5 +13437,125 @@ body,
     max-width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ============ ROOT-CAUSE RESPONSIVE & AUTH POLISH ============ */
+.auth-forgot-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -2px;
+}
+.auth-forgot-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--blue);
+  background: none;
+  padding: 2px 0;
+}
+.auth-forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* Prevent decorative circle on .budget-tile from inflating scrollWidth */
+.budget-tile::after {
+  right: 0;
+  bottom: 0;
+  width: 72px;
+  height: 72px;
+}
+
+/* Consistent product card height & alignment across all grids */
+.p-card {
+  height: 100%;
+}
+.p-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+.p-add-btn,
+.p-notify-btn,
+.p-cart-stepper {
+  margin-top: auto;
+}
+
+/* Newsletter card: wrap cleanly on tablet & mobile so Subscribe button never overflows */
+@media (max-width: 900px) {
+  .news-card {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .news-form {
+    flex: 1 1 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* PLP & Category banners: stack cleanly on tablet/mobile */
+@media (max-width: 768px) {
+  .plp-banner,
+  .welcome-card.page-banner-with-bg,
+  .page-banner-with-bg {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px 16px;
+    gap: 14px;
+  }
+  .plp-banner-copy {
+    width: 100%;
+    min-width: 0;
+  }
+  .plp-collage {
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .plp-collage-cutout {
+    width: 64px;
+    height: 68px;
+  }
+  .plp-bbd-stamp {
+    max-width: 100%;
+    align-self: flex-start;
+    transform: none !important;
+  }
+  .banner-badge-box {
+    max-width: 100%;
+    flex-shrink: 1;
+    width: auto;
+  }
+}
+
+/* Ultra-compact brand logo on 320px-380px screens so tagline never clips */
+@media (max-width: 380px) {
+  .ax-header-white .brand-link {
+    max-width: none;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .ax-header-white .brand-link .ax-logo {
+    gap: 6px;
+  }
+  .ax-header-white .brand-link .ax-logo-sm .ax-logo-bag {
+    width: 26px;
+    height: 28px;
+  }
+  .ax-header-white .brand-link .ax-logo-sm .ax-logo-word {
+    font-size: 16px;
+  }
+  .ax-header-white .brand-link .ax-logo-cart {
+    width: 19px;
+    height: 14px;
+  }
+  .ax-header-white .brand-link .ax-logo-tag {
+    font-size: 8.5px;
+    gap: 3px;
+  }
+  .ax-header-white .brand-link .ax-tag-line {
+    width: 8px;
   }
 }

@@ -55,9 +55,14 @@ export default function Categories() {
           <p>Discover everything you need, from everyday essentials to the latest trends — all in one place.</p>
         </div>
         <div className="plp-collage">
-          {["iphone", "shoes", "headphones", "airfryer"].map((vis, idx) => (
-            <div key={vis} className={`plp-collage-cutout card-${idx + 1}`}>
-              <img src={`/assets/cutouts/${vis}.png`} alt="Explore All Categories" />
+          {[
+            { vis: "iphone", src: "/assets/prod-iphone.jpg", alt: "Smartphones" },
+            { vis: "shoes", src: "/assets/prod-shoes.jpg", alt: "Fashion & Footwear" },
+            { vis: "headphones", src: "/assets/prod-headphones.jpg", alt: "Electronics & Audio" },
+            { vis: "airfryer", src: "/assets/prod-airfryer.jpg", alt: "Home & Kitchen" },
+          ].map((item, idx) => (
+            <div key={item.vis} className={`plp-collage-cutout card-${idx + 1}`}>
+              <img src={item.src} alt={item.alt} />
             </div>
           ))}
         </div>

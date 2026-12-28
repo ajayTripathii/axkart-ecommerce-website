@@ -290,7 +290,7 @@ export function InventoryView({ toast }) {
           <h2>Inventory History &amp; Adjustments</h2>
           <span>{txns.length} stock movements · Follow every inventory adjustment</span>
         </div>
-        <form className="toolbar" onSubmit={adjust}>
+        <form className="toolbar inventory-toolbar" onSubmit={adjust}>
           <input
             className="input"
             type="number"
@@ -298,7 +298,6 @@ export function InventoryView({ toast }) {
             placeholder="Product ID (e.g. 101)"
             value={productId}
             onChange={(e) => setProductId(e.target.value)}
-            style={{ width: 170 }}
           />
           <input
             className="input"
@@ -307,7 +306,6 @@ export function InventoryView({ toast }) {
             placeholder="Delta (+/-)"
             value={delta}
             onChange={(e) => setDelta(e.target.value)}
-            style={{ width: 110 }}
           />
           <input
             className="input"

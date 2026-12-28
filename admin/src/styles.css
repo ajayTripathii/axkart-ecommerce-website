@@ -4380,3 +4380,21 @@ textarea {
     border-radius: 20px;
   }
 }
+
+/* Responsive toolbar & off-canvas sidebar polish */
+.inventory-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+.inventory-toolbar .input {
+  flex: 1 1 140px;
+  min-width: 120px;
+}
+@media (max-width: 1023px) {
+  .sidebar:not(.open) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
