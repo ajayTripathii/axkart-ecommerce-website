@@ -11191,6 +11191,69 @@ a:active {
   }
 }
 
+/* ============ FINAL CART PHONE LAYOUT ============ */
+/* Stack the item details below the image on phones so long product names,
+   seller information and action links always receive the full viewport width. */
+@media (max-width: 720px) {
+  .amz-cart-row {
+    grid-template-columns: 22px minmax(0, 92px) minmax(0, 1fr) !important;
+    grid-template-areas:
+      "check image spacer"
+      "check body body"
+      "check price price";
+    align-items: start;
+    overflow: hidden;
+  }
+
+  .amz-row-check {
+    grid-area: check;
+    grid-row: 1 / -1;
+    padding-top: 34px;
+  }
+
+  .amz-row-img {
+    grid-area: image;
+  }
+
+  .amz-row-body {
+    grid-area: body;
+    width: 100%;
+    max-width: 100%;
+    padding-top: 10px;
+    overflow: hidden;
+  }
+
+  .amz-row-title,
+  .amz-row-meta,
+  .amz-row-ship,
+  .amz-row-actions,
+  .amz-gift-check {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .amz-row-price {
+    grid-area: price;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding-top: 8px;
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 400px) {
+  .amz-cart-row {
+    grid-template-columns: 20px minmax(0, 78px) minmax(0, 1fr) !important;
+  }
+
+  .amz-row-check {
+    padding-top: 29px;
+  }
+}
+
 /* ===== Flipkart-style Offers ===== */
 .fk-offers {
   background: #fff;
