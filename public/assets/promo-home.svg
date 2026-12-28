@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf6ee"/>
+      <stop offset="1" stop-color="#f3e7d8"/>
+    </linearGradient>
+    <linearGradient id="counter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e7d6c1"/>
+      <stop offset="1" stop-color="#cdb69b"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0f4c81" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#0b162c" stop-opacity="0.02"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.78" cy="0.32" r="0.55">
+      <stop offset="0" stop-color="#ffd9a8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd9a8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- wall -->
+  <rect width="1344" height="756" fill="url(#wall)"/>
+  <rect width="1344" height="756" fill="url(#glow)"/>
+
+  <!-- wall shelves -->
+  <rect x="880" y="120" width="380" height="14" rx="7" fill="#b98d5f"/>
+  <rect x="900" y="60" width="240" height="10" rx="5" fill="#c9a06f"/>
+  <!-- jars on shelf -->
+  <rect x="930" y="66" width="46" height="54" rx="8" fill="#ffffff" opacity="0.85"/>
+  <rect x="930" y="66" width="46" height="16" rx="8" fill="#8a5a33"/>
+  <rect x="992" y="76" width="40" height="44" rx="8" fill="#ffffff" opacity="0.85"/>
+  <rect x="992" y="76" width="40" height="14" rx="7" fill="#4f7d3f"/>
+  <rect x="1048" y="70" width="44" height="50" rx="8" fill="#ffffff" opacity="0.85"/>
+  <rect x="1048" y="70" width="44" height="15" rx="7" fill="#b3413a"/>
+  <!-- plant on shelf -->
+  <g transform="translate(1140,40)">
+    <ellipse cx="26" cy="20" rx="30" ry="26" fill="#3f8f4f"/>
+    <ellipse cx="8" cy="34" rx="22" ry="18" fill="#57a866"/>
+    <rect x="14" y="44" width="24" height="30" rx="5" fill="#c96f4a"/>
+  </g>
+
+  <!-- window light -->
+  <rect x="1180" y="0" width="164" height="420" fill="#fff" opacity="0.35"/>
+
+  <!-- counter -->
+  <rect x="0" y="560" width="1344" height="196" fill="url(#counter)"/>
+  <rect x="0" y="548" width="1344" height="16" rx="6" fill="#f0e3d2"/>
+
+  <!-- air fryer -->
+  <g transform="translate(700,300)">
+    <rect x="0" y="30" width="230" height="260" rx="34" fill="#141c2e"/>
+    <rect x="18" y="60" width="194" height="130" rx="18" fill="#233149"/>
+    <rect x="18" y="60" width="194" height="130" rx="18" fill="url(#glass)"/>
+    <rect x="34" y="210" width="162" height="44" rx="14" fill="#0b1220"/>
+    <circle cx="115" cy="232" r="14" fill="#3b82f6"/>
+    <rect x="80" y="212" width="20" height="6" rx="3" fill="#475569"/>
+    <rect x="80" y="226" width="20" height="6" rx="3" fill="#475569"/>
+    <rect x="0" y="290" width="230" height="16" rx="8" fill="#05080f"/>
+  </g>
+
+  <!-- mixer grinder -->
+  <g transform="translate(980,380)">
+    <rect x="0" y="60" width="150" height="190" rx="22" fill="#ffffff"/>
+    <rect x="0" y="60" width="150" height="190" rx="22" fill="url(#glass)"/>
+    <rect x="0" y="214" width="150" height="36" rx="12" fill="#0f4c81"/>
+    <circle cx="42" cy="232" r="8" fill="#ff6b00"/>
+    <circle cx="108" cy="232" r="8" fill="#e2e8f0"/>
+    <!-- jar -->
+    <g transform="translate(35,-70)">
+      <path d="M0 0 h80 v100 a40 40 0 0 1 -80 0 z" fill="#dbe7f2"/>
+      <rect x="8" y="-16" width="64" height="20" rx="8" fill="#0f4c81"/>
+    </g>
+    <!-- second small jar -->
+    <g transform="translate(150,20)">
+      <path d="M0 0 h60 v70 a30 30 0 0 1 -60 0 z" fill="#dbe7f2"/>
+      <rect x="6" y="-14" width="48" height="18" rx="8" fill="#ff6b00"/>
+    </g>
+  </g>
+
+  <!-- coffee maker -->
+  <g transform="translate(1210,360)">
+    <rect x="0" y="0" width="110" height="230" rx="16" fill="#22293b"/>
+    <rect x="16" y="24" width="78" height="70" rx="10" fill="#31405e"/>
+    <rect x="24" y="120" width="62" height="72" rx="8" fill="#ffffff" opacity="0.9"/>
+    <rect x="24" y="168" width="62" height="24" rx="6" fill="#8a5a33"/>
+    <circle cx="55" cy="210" r="8" fill="#ff6b00"/>
+  </g>
+
+  <!-- fruit bowl -->
+  <g transform="translate(560,470)">
+    <path d="M0 40 q80 70 160 0 l-14 26 q-66 44 -132 0 z" fill="#c96f4a"/>
+    <circle cx="52" cy="30" r="26" fill="#e05a4e"/>
+    <circle cx="100" cy="22" r="26" fill="#f2a83c"/>
+    <circle cx="126" cy="36" r="22" fill="#7cb95c"/>
+    <rect x="94" y="-12" width="8" height="16" rx="4" fill="#5d7c3f"/>
+  </g>
+
+  <!-- plant on floor -->
+  <g transform="translate(430,420)">
+    <rect x="0" y="150" width="120" height="120" rx="14" fill="#b3714b"/>
+    <rect x="0" y="150" width="120" height="26" rx="12" fill="#9a5c39"/>
+    <ellipse cx="60" cy="60" rx="64" ry="70" fill="#2f7d43"/>
+    <ellipse cx="30" cy="96" rx="44" ry="50" fill="#3f9a56"/>
+    <ellipse cx="92" cy="92" rx="42" ry="48" fill="#57a866"/>
+  </g>
+
+  <!-- hanging pendant lamps -->
+  <g stroke="#8a6a45" stroke-width="4">
+    <line x1="640" y1="0" x2="640" y2="120"/>
+    <line x1="720" y1="0" x2="720" y2="90"/>
+  </g>
+  <path d="M610 120 a30 30 0 0 1 60 0 z" fill="#c96f4a"/>
+  <path d="M696 90 a24 24 0 0 1 48 0 z" fill="#0f4c81"/>
+  <circle cx="640" cy="126" r="7" fill="#ffd9a8"/>
+  <circle cx="720" cy="96" r="6" fill="#ffd9a8"/>
+</svg>
