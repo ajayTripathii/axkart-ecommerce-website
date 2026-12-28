@@ -13783,3 +13783,185 @@ table { max-width: 100%; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ============ AXKART FINAL SCREEN + OFFERS RESPONSIVE REFINEMENT ============ */
+/* Keep a deliberate separation between the main header and category navigation,
+   while letting the home hero sit flush against the category navigation. */
+.ax-header-white .cat-nav {
+  margin-top: 7px !important;
+}
+.home-page > .hero-amazon-wrap {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+.home-page > .hero-amazon-wrap .hero-banner.amz-hero-full {
+  margin-top: 0 !important;
+}
+
+/* Coupons and wallet controls: prevent labels/actions from jumping vertically. */
+.fk-offer-row {
+  align-items: flex-start;
+  min-width: 0;
+}
+.fk-offer-tag {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+.fk-offer-body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.fk-offer-tc-link {
+  display: inline-block;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.coupon-item {
+  min-width: 0;
+  gap: 10px;
+}
+.coupon-item > div,
+.coupon-item > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.coupon-item button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.wallet-checks {
+  align-items: stretch;
+}
+.wallet-box {
+  min-width: 0;
+  align-items: flex-start;
+}
+.wallet-box > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ax-coupon-chips {
+  align-items: stretch;
+}
+.ax-coupon-chip {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.redeem-box > div {
+  min-width: 0;
+}
+.redeem-box input {
+  max-width: 100%;
+}
+.reward-bal-card > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Subtle premium motion, without shifting layout or interfering with controls. */
+.section-card,
+.p-card,
+.reward-bal-card,
+.coupon-item,
+.wallet-box,
+.bank-offer-pill {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .section-card:hover,
+  .p-card:hover,
+  .reward-bal-card:hover,
+  .bank-offer-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(20, 35, 55, .11);
+  }
+}
+.hero-banner.amz-hero-full {
+  isolation: isolate;
+}
+.hero-banner.amz-hero-full::before {
+  animation: axHeroGlow 11s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes axHeroGlow {
+  from { opacity: .55; }
+  to { opacity: .9; }
+}
+
+@media (max-width: 680px) {
+  .ax-header-white .cat-nav {
+    margin-top: 6px !important;
+  }
+  .fk-offer-row {
+    gap: 7px;
+    padding: 9px 10px;
+  }
+  .fk-offer-body {
+    font-size: 11.5px;
+  }
+  .coupon-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .coupon-item > div:first-child,
+  .coupon-item > span:first-child {
+    flex: 1 1 150px;
+  }
+  .coupon-item button {
+    margin-left: auto;
+    align-self: center;
+  }
+  .wallet-checks {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px;
+  }
+  .wallet-box {
+    width: 100%;
+  }
+  .reward-bal-card {
+    padding: 14px;
+    gap: 11px;
+  }
+  .reward-bal-card b {
+    font-size: clamp(20px, 6vw, 26px);
+    overflow-wrap: anywhere;
+  }
+  .loyalty-tiers {
+    gap: 6px;
+  }
+  .tier {
+    padding: 8px 5px;
+  }
+}
+@media (max-width: 380px) {
+  .fk-offer-tag {
+    font-size: 9px;
+    padding: 3px 5px;
+  }
+  .coupon-item {
+    padding: 8px;
+  }
+  .coupon-item button {
+    font-size: 11px;
+  }
+  .loyalty-tiers {
+    grid-template-columns: 1fr;
+  }
+  .redeem-box {
+    align-items: stretch;
+  }
+  .redeem-box input {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-banner.amz-hero-full::before {
+    animation: none !important;
+  }
+}
