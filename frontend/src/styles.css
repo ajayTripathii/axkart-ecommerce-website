@@ -13306,3 +13306,60 @@ main,
     grid-template-columns: minmax(0, 1fr) !important;
   }
 }
+
+/* Zero-Clip Universal Guard across all pages & viewports */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.page-stack > *,
+.container > *,
+.grid > *,
+[class*="-grid"] > *,
+[class*="-layout"] > * {
+  min-width: 0;
+}
+
+@media (max-width: 768px) {
+  .btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-orange,
+  .btn-blue,
+  .amz-proceed-btn,
+  .amz-act-link {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .order-card,
+  .addr-card,
+  .checkout-card,
+  .account-card,
+  .pdp-center-card,
+  .pdp-delivery-card,
+  .amz-cart-main,
+  .amz-buy-box {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .modal-card,
+  .drawer,
+  .size-chart-card {
+    max-width: calc(100vw - 24px) !important;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  table:not(.pr-table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
