@@ -13324,11 +13324,75 @@ body,
 }
 
 @media (max-width: 768px) {
-  .btn,
-  .btn-primary,
-  .btn-secondary,
-  .btn-orange,
-  .btn-blue,
+  /* Fix Coupon Form: keep input flexible and Apply button crisp on one line */
+  .coupon-form {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .coupon-form input {
+    flex: 1 1 0%;
+    min-width: 0;
+    width: 100%;
+    height: 42px;
+    padding: 8px 12px;
+    font-size: 14px !important;
+  }
+  .coupon-form button,
+  .coupon-form .btn-blue {
+    flex: 0 0 auto;
+    white-space: nowrap !important;
+    height: 42px;
+    padding: 0 18px !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Fix PLP Category Banner on mobile so baked-in right-edge text never looks cut off */
+  .plp-banner.plp-banner-bg {
+    min-height: 170px;
+    padding: 20px 18px !important;
+  }
+  .plp-banner.plp-banner-bg .plp-banner-bg-media img {
+    opacity: 0.22;
+    filter: blur(1px);
+  }
+  .plp-banner.plp-banner-bg .plp-banner-scrim {
+    background: linear-gradient(
+      135deg,
+      rgba(22, 8, 52, 0.94) 0%,
+      rgba(46, 16, 101, 0.86) 65%,
+      rgba(76, 29, 149, 0.78) 100%
+    );
+  }
+  .plp-banner.plp-banner-bg .plp-banner-copy {
+    max-width: 100%;
+  }
+
+  /* Flipkart-style smooth horizontal category strip on mobile */
+  .ax-header-white .cat-nav-links {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .ax-header-white .cat-nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .ax-header-white .cat-nav-item,
+  .ax-header-white .cat-all-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* Keep normal buttons single-line; allow wrapping only on long full-width CTAs */
+  .btn-blue.sm,
+  .btn-orange.sm,
+  .btn.sm {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
   .amz-proceed-btn,
   .amz-act-link {
     max-width: 100%;
