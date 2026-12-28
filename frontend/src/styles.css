@@ -12674,6 +12674,141 @@ html { font-size: clamp(14px, 0.35vw + 13.2px, 16.5px); }
   .upi-apps-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 
+/* ============ CART MOBILE OVERFLOW FIX ============ */
+/* The price column must move below the product content on narrow screens.
+   Keeping it as an implicit fourth grid column was causing the item to extend
+   past the viewport on phones. */
+@media (max-width: 720px) {
+  .amz-cart-page {
+    overflow-x: hidden;
+  }
+
+  .amz-cart-main {
+    width: 100%;
+    padding: 16px 12px;
+    overflow: hidden;
+  }
+
+  .amz-cart-header {
+    align-items: flex-start;
+  }
+
+  .amz-cart-header h1 {
+    font-size: 24px;
+  }
+
+  .amz-price-col-lbl {
+    display: none;
+  }
+
+  .amz-cart-row {
+    width: 100%;
+    grid-template-columns: 22px minmax(0, 92px) minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px 0;
+    min-width: 0;
+  }
+
+  .amz-row-check,
+  .amz-row-img,
+  .amz-row-body,
+  .amz-row-price {
+    min-width: 0;
+  }
+
+  .amz-row-check {
+    padding-top: 38px;
+  }
+
+  .amz-row-img {
+    width: 92px;
+    height: 92px;
+    padding: 4px;
+  }
+
+  .amz-row-body {
+    grid-column: 3;
+    overflow-wrap: anywhere;
+  }
+
+  .amz-row-title {
+    display: block;
+    font-size: 15px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .amz-row-meta,
+  .amz-row-ship {
+    overflow-wrap: anywhere;
+  }
+
+  .amz-row-actions {
+    gap: 7px;
+  }
+
+  .amz-act-sep {
+    display: none;
+  }
+
+  .amz-act-link {
+    min-height: 28px;
+    white-space: normal;
+  }
+
+  .amz-row-price {
+    grid-column: 2 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    text-align: left;
+  }
+
+  .amz-deal-badges {
+    justify-content: flex-start;
+    margin-bottom: 0;
+  }
+
+  .amz-price-now {
+    font-size: 18px;
+  }
+
+  .amz-price-mrp,
+  .amz-unit-price {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 400px) {
+  .amz-cart-row {
+    grid-template-columns: 20px minmax(0, 78px) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .amz-row-img {
+    width: 78px;
+    height: 78px;
+  }
+
+  .amz-row-check {
+    padding-top: 30px;
+  }
+
+  .amz-row-title {
+    font-size: 14px;
+  }
+
+  .amz-row-meta,
+  .amz-row-ship,
+  .amz-gift-check,
+  .amz-act-link {
+    font-size: 11.5px;
+  }
+}
+
 /* AXKART Premium Payment Result Experience (Success & Failure Isolated Screens) */
 .pr-stage {
   position: relative;
