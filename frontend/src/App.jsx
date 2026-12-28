@@ -26,13 +26,14 @@ import Wishlist from "./pages/Wishlist.jsx";
 import Rewards from "./pages/Rewards.jsx";
 import { Contact, About, LegalDocuments } from "./pages/InfoPages.jsx";
 import { io } from "socket.io-client";
-import { getToken } from "./api.js";
+import { getToken, resolveApiBase } from "./api.js";
 
 function RealtimeBridge() {
   const [token, setCurrentToken] = useState(() => getToken());
   useEffect(() => {
     if (!token || import.meta.env.VITE_ENABLE_SOCKET === "false") return undefined;
-    const socket = io(import.meta.env.VITE_API_URL || "http://localhost:5001", {
+    const base = resolveApiBase();
+    const socket = io(base || undefined, {
       auth: { token },
       transports: ["websocket", "polling"],
       reconnectionAttempts: 2,

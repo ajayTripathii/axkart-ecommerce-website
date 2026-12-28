@@ -6,7 +6,13 @@ import React, {
   useMemo,
   useState,
 } from "react";
-import { apiFetch, getToken, setToken } from "./api.js";
+import {
+  apiFetch,
+  getRefreshToken,
+  getToken,
+  setRefreshToken,
+  setToken,
+} from "./api.js";
 
 const AuthCtx = createContext(null);
 const SESSION_KEY = "axkart_session";
@@ -61,6 +67,7 @@ export function AuthProvider({ children }) {
       return { ok: false, error: res.error };
     }
     setToken(res.data.token);
+    if (res.data.refreshToken) setRefreshToken(res.data.refreshToken);
     setUser(res.data.user);
     return { ok: true, user: res.data.user };
   }, []);
@@ -74,6 +81,7 @@ export function AuthProvider({ children }) {
       return { ok: false, error: res.error };
     }
     setToken(res.data.token);
+    if (res.data.refreshToken) setRefreshToken(res.data.refreshToken);
     setUser(res.data.user);
     return { ok: true, user: res.data.user };
   }, []);
@@ -85,6 +93,7 @@ export function AuthProvider({ children }) {
     });
     if (!res.ok) return { ok: false, error: res.error };
     setToken(res.data.token);
+    if (res.data.refreshToken) setRefreshToken(res.data.refreshToken);
     setUser(res.data.user);
     return { ok: true, user: res.data.user };
   }, []);
@@ -109,8 +118,16 @@ export function AuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(() => {
+    const refreshToken = getRefreshToken();
+    if (refreshToken) {
+      apiFetch("/api/auth/logout", {
+        method: "POST",
+        body: JSON.stringify({ refreshToken }),
+      }).catch(() => {});
+    }
     setUser(null);
     setToken("");
+    setRefreshToken("");
     writeJSON(SESSION_KEY, null);
     return true;
   }, []);

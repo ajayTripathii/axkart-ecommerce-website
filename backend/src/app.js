@@ -21,12 +21,41 @@ const app = express();
 
 export function getCorsOrigins() {
   const raw =
-    process.env.CORS_ORIGIN || "http://localhost:5173,http://localhost:5174";
+    process.env.CORS_ORIGIN || "http://localhost:5173,http://localhost:5174,http://localhost:5199,http://localhost:5200";
   return raw
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
 }
+
+const DEV_ORIGIN_RE =
+  /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\]|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d+)?$/i;
+
+export function isOriginAllowed(origin) {
+  if (!origin) return true;
+  const allowed = getCorsOrigins();
+  if (allowed.includes(origin)) return true;
+  for (const pattern of allowed) {
+    if (pattern.includes("*")) {
+      const escaped = pattern
+        .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+        .replace(/\*/g, ".*");
+      if (new RegExp(`^${escaped}$`, "i").test(origin)) return true;
+    }
+  }
+  if (process.env.NODE_ENV !== "production" && DEV_ORIGIN_RE.test(origin)) {
+    return true;
+  }
+  return false;
+}
+
+export const corsOptions = {
+  origin(origin, callback) {
+    if (isOriginAllowed(origin)) return callback(null, true);
+    return callback(Object.assign(new Error("Origin not allowed by CORS."), { status: 403 }));
+  },
+  credentials: true,
+};
 
 export function validateEnvironment() {
   const production = process.env.NODE_ENV === "production";
@@ -73,12 +102,7 @@ export function validateEnvironment() {
 
 app.set("trust proxy", 1);
 app.disable("x-powered-by");
-app.use(
-  cors({
-    origin: getCorsOrigins(),
-    credentials: true,
-  }),
-);
+app.use(cors(corsOptions));
 app.use(helmet());
 app.use(
   rateLimit({

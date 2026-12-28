@@ -7,6 +7,7 @@ import { requireAuth, signToken, signRefreshToken, saveRefreshToken } from "../m
 import jwt from "jsonwebtoken";
 import crypto from "node:crypto";
 import RefreshToken from "../models/RefreshToken.js";
+import OtpChallenge from "../models/OtpChallenge.js";
 
 const router = Router();
 
@@ -200,6 +201,67 @@ router.put("/password", requireAuth, async (req, res, next) => {
     await RefreshToken.deleteMany({ user: req.user._id });
     res.json({ ok: true, message: "Password updated. Other refresh sessions were revoked." });
   } catch (err) { next(err); }
+});
+
+router.post("/reset-password", async (req, res, next) => {
+  try {
+    const channel = req.body?.channel === "sms" ? "sms" : "email";
+    const destination =
+      channel === "email"
+        ? String(req.body?.email || "").trim().toLowerCase()
+        : (() => {
+            const digits = String(req.body?.phone || "").replace(/\D/g, "");
+            return digits.length === 12 && digits.startsWith("91") ? digits : `91${digits.slice(-10)}`;
+          })();
+    const code = String(req.body?.otp || "").trim();
+    const newPassword = String(req.body?.newPassword || "");
+
+    if (!/^\d{6}$/.test(code)) {
+      return res.status(400).json({ error: "Enter the 6-digit OTP." });
+    }
+    if (newPassword.length < 6) {
+      return res.status(400).json({ error: "New password must be at least 6 characters." });
+    }
+
+    const challenge = await OtpChallenge.findOne({
+      destination,
+      channel,
+      consumedAt: null,
+      expiresAt: { $gt: new Date() },
+    }).sort({ createdAt: -1 });
+
+    if (!challenge) {
+      return res.status(400).json({ error: "OTP expired or not found. Request a new OTP." });
+    }
+    if (challenge.attempts >= 5) {
+      return res.status(429).json({ error: "Too many incorrect attempts. Request a new OTP." });
+    }
+
+    const codeHash = crypto.createHash("sha256").update(code).digest("hex");
+    if (challenge.codeHash !== codeHash) {
+      challenge.attempts += 1;
+      await challenge.save();
+      return res.status(400).json({ error: "Incorrect OTP." });
+    }
+
+    const user = await User.findOne(
+      channel === "email" ? { email: destination } : { phone: destination.slice(2) },
+    );
+    if (!user || user.isActive === false) {
+      return res.status(404).json({ error: "Account not found or inactive." });
+    }
+
+    challenge.consumedAt = new Date();
+    await challenge.save();
+
+    user.passwordHash = await bcrypt.hash(newPassword, 10);
+    await user.save();
+    await RefreshToken.deleteMany({ user: user._id });
+
+    res.json({ ok: true, message: "Password reset successful. Please login with your new password." });
+  } catch (err) {
+    next(err);
+  }
 });
 
 export default router;

@@ -5,13 +5,13 @@ import bcrypt from "bcryptjs";
 import User from "./models/User.js";
 import { connectDB } from "./config/db.js";
 import { seedDatabase } from "./seed/seedData.js";
-import app, { getCorsOrigins, validateEnvironment } from "./app.js";
+import app, { corsOptions, validateEnvironment } from "./app.js";
 
 const httpServer = createServer(app);
 const PORT = Number(process.env.PORT) || 5001;
 
 const io = new SocketServer(httpServer, {
-  cors: { origin: getCorsOrigins(), credentials: true },
+  cors: corsOptions,
 });
 app.set("io", io);
 io.use((socket, next) => {

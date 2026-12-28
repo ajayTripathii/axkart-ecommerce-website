@@ -25,10 +25,21 @@ import ProductCard from "../components/ProductCard.jsx";
 
 function UpiLogo() {
   return (
-    <svg width="38" height="24" viewBox="0 0 64 28" aria-label="UPI" style={{ flexShrink: 0 }}>
-      <path d="M12 7h4l-2.8 14h-4L12 7zm8 0h7.5c2.6 0 4.2 1.5 3.6 4.2-.6 2.9-2.8 4.4-5.6 4.4h-3.4L21 21h-4l3-14zm3.2 5.7h2.7c1.2 0 2-.6 2.2-1.6.2-1-.4-1.4-1.6-1.4h-2.7l-.6 3zm11-5.7h4l-3 14h-4l3-14z" fill="#097939" />
-      <path d="M48 7l6 7-8.5 7 2.5-14z" fill="#f37021" />
-      <path d="M45 7l6 7-8.5 7 2.5-14z" fill="#097939" opacity="0.9" />
+    <svg width="46" height="24" viewBox="0 0 72 28" aria-label="UPI" style={{ flexShrink: 0 }}>
+      <text
+        x="4"
+        y="21"
+        fontFamily="system-ui, -apple-system, sans-serif"
+        fontSize="19"
+        fontWeight="900"
+        fontStyle="italic"
+        letterSpacing="-0.5"
+        fill="#097939"
+      >
+        UPI
+      </text>
+      <path d="M52 6l7 8-9.5 8 2.5-16z" fill="#f37021" />
+      <path d="M47 6l7 8-9.5 8 2.5-16z" fill="#097939" opacity="0.92" />
     </svg>
   );
 }

@@ -1,4 +1,27 @@
-export const API = import.meta.env.VITE_API_URL || "http://localhost:5001";
+function resolveAdminApiBase() {
+  const raw = String(import.meta.env.VITE_API_URL || "")
+    .trim()
+    .replace(/\/+$/, "");
+
+  if (typeof window === "undefined") return raw || "http://localhost:5001";
+
+  const isLocalBrowser = ["localhost", "127.0.0.1", "::1"].includes(
+    window.location.hostname,
+  );
+  const isLocalTarget = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/i.test(
+    raw || "http://localhost:5001",
+  );
+
+  if (isLocalTarget && (!isLocalBrowser || import.meta.env.PROD)) {
+    return "";
+  }
+  if (window.location.protocol === "https:" && raw.startsWith("http://")) {
+    return raw.replace(/^http:\/\//i, "https://");
+  }
+  return raw || "http://localhost:5001";
+}
+
+export const API = resolveAdminApiBase();
 export const tokenKey = "axkart_admin_token";
 
 export const money = (value) =>
