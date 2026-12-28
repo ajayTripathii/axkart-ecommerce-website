@@ -39,7 +39,7 @@ export default function ProductCard({ p, compact = false }) {
       <div className="p-body">
         <div className="p-rating">
           <Star size={12} fill="#f59e0b" color="#f59e0b" />
-          <b>{p.rating || "4.5"}</b>
+          <b className="p-rating-value">{p.rating || "4.5"}</b>
           <span>({p.reviewsText || "1.2K"})</span>
           {!compact && <span className="p-prime-tag">✓ Prime</span>}
         </div>
